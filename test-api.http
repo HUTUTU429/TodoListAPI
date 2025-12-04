@@ -1,0 +1,99 @@
+### Todo List API 测试文件
+### 可以使用 VS Code 的 REST Client 插件运行这些请求
+
+### 变量定义
+@baseUrl = http://localhost:3000
+@todoId = 替换为实际的任务ID
+
+### 1. 查看欢迎页面
+GET {{baseUrl}}/
+
+###
+
+### 2. 获取所有任务
+GET {{baseUrl}}/api/todos
+
+###
+
+### 3. 创建第一个任务
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "学习 Koa 框架基础"
+}
+
+###
+
+### 4. 创建第二个任务
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "完成 Todo List API 作业",
+  "completed": false
+}
+
+###
+
+### 5. 创建第三个任务
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "提交作业到字节训练营"
+}
+
+###
+
+### 6. 更新任务（将下面的ID替换为实际的任务ID）
+POST {{baseUrl}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "学习 Koa 框架基础（已完成）",
+  "completed": true
+}
+
+###
+
+### 7. 只更新完成状态
+POST {{baseUrl}}/api/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+###
+
+### 8. 删除任务（将下面的ID替换为实际的任务ID）
+GET {{baseUrl}}/api/todos/{{todoId}}
+
+###
+
+### 9. 测试错误情况 - 创建空标题的任务
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+###
+
+### 10. 测试错误情况 - 更新不存在的任务
+POST {{baseUrl}}/api/todos/999999
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+###
+
+### 11. 测试错误情况 - 删除不存在的任务
+GET {{baseUrl}}/api/todos/999999
+
+###
+
